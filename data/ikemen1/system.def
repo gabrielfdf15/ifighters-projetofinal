@@ -295,7 +295,7 @@ cell.bg.scale = .25,.25
 cell.random.spr = 8,3            ;"?" no estilo da fonte (sprite 8,3 do system.sff)
 cell.random.switchtime = 4         ;Time to wait before changing to another random portrait
 cell.random.scale = 1.0,1.0
-cell.random.offset = 6,6
+cell.random.offset = 3,3 
 p1.cursor.tween.factor = 0.5, 0.5
 p1.cursor.startcell = 0,0
 p1.cursor.active.anim = 160
@@ -460,8 +460,8 @@ p1.face2.random.layerno = 1
 p1.face2.random.window = 0,56, 516,652
 
 p2.face2.random.spr = 8,3
-p2.face2.random.offset = 1171, 181
-p2.face2.random.facing = -1
+p2.face2.random.offset = 873, 181 
+p2.face2.random.facing = 1 
 p2.face2.random.scale = 3.1, 3.1
 p2.face2.random.layerno = 1
 p2.face2.random.window = 764,56, 1280,652
@@ -482,11 +482,13 @@ p2.face2.loading.window = 764,56, 1280,652
 
 
 ;Name
-p1.name.offset = 150,702   ;ao lado do emblema P1, dentro da barra laranja
+p1.name.random.text = Aleatório
+p2.name.random.text = Aleatório
+p1.name.offset = 148,710 ;ao lado do emblema P1, dentro da barra laranja
 p1.name.font = 10,2,1   ;boldgreen banco 2, alinhado a esquerda
 p1.name.spacing = 15,25                   ;Space between each name for players on the same team
 p1.name.layerno = 2
-p2.name.offset = 1130,702
+p2.name.offset = 1132,710 
 p2.name.font = 10,2,-1   ;alinhado a direita
 p2.name.spacing = -15,25
 p2.name.layerno = 2
@@ -816,11 +818,39 @@ spr = system.sff                   ;sprites agora vivem no proprio system.sff (s
 bgclearcolor = 30,160,96          ;verde (o degrade vem do sprite 8,1)
 
 ;Fundo: degrade turquesa + faixa laranja no topo + aba SELECT + barras laranjas embaixo (sprite 8,1, 1280x720)
+[SelectBG Ceu]        ;mesmo fundo verde animado da tela de VS
+type = normal
+spriteno = 204,0
+layerno = 0
+start = -640,0
+
+[SelectBG Particulas]
+type = normal
+spriteno = 102,2
+layerno = 0
+start = -640,20
+tile = 1,0
+velocity = -0.05, 0
+trans = add1
+window = 0,0, 1279,959
+mask = 1
+
+[SelectBG Nuvens]
+type = normal
+spriteno = 102,3
+layerno = 0
+start = -640,-60
+tile = 1,0
+velocity = -0.7, 0
+window = 0,0, 1279,959
+mask = 1
+
 [SelectBG Background]
 type = normal
 spriteno = 8,1
 layerno = 0
 start = -640,0
+mask = 1
 
 ;(logo VS removido: a referencia nao usa. O sprite 8,2 continua no SFF caso queira voltar)
 ;[SelectBG VS Logo]
@@ -843,14 +873,14 @@ mask = 1
 type = normal
 spriteno = 4,0
 layerno = 1   ;layer 1 = na frente das fotos grandes (nao deixa a foto tapar o texto P1)
-start = -634,640
+start = -628,642
 mask = 1
 
 [SelectBG Tag P2]
 type = normal
 spriteno = 4,1
 layerno = 1   ;layer 1 = na frente das fotos grandes (nao deixa a foto tapar o texto P2)
-start = 514,640
+start = 502,642
 mask = 1
 
 
@@ -861,7 +891,7 @@ fadein.time = 20
 fadeout.time = 25
 
 ;Match text in arcade modes
-match.text = Match %i        ;%i can be used for the match number
+match.text =  ;%i can be used for the match number
 match.offset = 640, 85
 match.font = 2,0,0
 match.scale = 1.5,1.5
@@ -895,11 +925,11 @@ p2.done.anim = 181
 ;Names
 p1.name.num = 1              ;Not used for co-op
 p1.name.offset = 20,615      ;Position to put name
-p1.name.font = 3,0,1         ;Set to -1 for no display
+p1.name.font = 10,2,1 ;Set to -1 for no display
 p1.name.spacing = 15,25      ;Space between each name for players on the same team
 p2.name.num = 1              ;Not used for co-op
 p2.name.offset = 1260,615
-p2.name.font = 3,0,-1
+p2.name.font = 10,2,-1 
 p2.name.spacing = -15,25
 
 orderselect.enabled = 1
@@ -1071,10 +1101,10 @@ p8.value.empty.icon.spr = 810, 9
 
 ;Stage preview
 stage.pos = 640,707
-stage.text = Next Stage: %s
+stage.text = Próxima fase: %s 
 stage.offset = 0, -10
-stage.font = 3,0,0
-stage.scale = 0.6, 0.6
+stage.font = 10,2,0 
+stage.scale = 0.6667,0.6667 
 ;stage.portrait.anim = 
 stage.portrait.spr = 9000,1
 stage.portrait.offset = -121, -141
@@ -1612,7 +1642,7 @@ storyboard = gameover.def ;Game over storyboard filename
 ;This is the screen that is shown when you win a match in arcade mode.
 ;It will not be displayed on the last match of arcade mode.
 [Victory Screen]
-enabled = 1
+enabled = 0 
 sounds.enabled = 0        ;Set to 0 to disable char sounds during Victory Screen
 time = 360                ;Time to show screen
 fadein.time = 8
