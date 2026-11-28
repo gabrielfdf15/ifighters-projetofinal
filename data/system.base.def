@@ -107,7 +107,7 @@
 ;[ja.Files]
 
 [Music]
-	title.bgm = 
+	title.bgm = sound/gta.mp3
 	title.bgm.loop = 1
 	title.bgm.volume = 100
 	title.bgm.loopstart = 0
