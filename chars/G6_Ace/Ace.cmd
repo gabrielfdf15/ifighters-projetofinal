@@ -441,7 +441,25 @@ name = "AI14"
 command = z,b,x,y,b,b,c,b,b,c,a
 time = 1
 
+[Command]
+name = "acid"
+command = a+x
+time = 1
+
 [Statedef -1]
+
+[State -1, Acid Bottle]
+type = ChangeState
+value = 1100
+triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
+triggerall = command = "acid"
+triggerall = power >= 1000
+triggerall = numhelper(1101) = 0
+triggerall = statetype != A
+trigger1 = ctrl
+trigger2 = StateNo = [200,230]
+trigger2 = movecontact
+
 
 
 [State -1, Correr Adelante]

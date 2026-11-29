@@ -1904,7 +1904,7 @@ type = ModifyExplod
 triggerall = time > 14 && time < 20
 trigger1 = 1
 ID = 3050
-pos =  20,-80
+pos =  16,-46
 vel = -1-(random%2),-0-(random%4)
 accel = 0,0.15
 random = 20,20
@@ -1922,7 +1922,7 @@ triggerall = time < 20
 trigger1 = 1
 anim = 3050
 ID = 3050
-pos =  -20,-80
+pos =  -16,-40
 vel = -1-(random%2),-0-(random%4)
 accel = 0,0.15
 random = 20,20
@@ -1937,12 +1937,12 @@ ignorehitpause = 1
 
 [State 0, Special]
 type = Helper
-trigger1 = animelem = 3
+trigger1 = animelem = 6
 helpertype = normal
 name = "Special"
 ID = 401
 stateno = 401
-pos = 40,-65
+pos = 0,-46
 postype = p1
 ownpal = 1
 size.xscale = .3
@@ -1950,7 +1950,7 @@ size.yscale = .3
 
 [State 0, Polvo 2]
 type = Explod
-trigger1 = animelem = 3
+trigger1 = animelem = 6
 anim = 7100
 ID = 7100
 pos = -60,10
@@ -5631,3 +5631,163 @@ anim = 9999
 type = Destroyself
 trigger1 = time = 15 || root,time < 5
 
+;-------------------------------------------------------------------------------
+; Acid Bottle (a + x, costs 1 power bar)
+[Statedef 1100]
+type    = S
+movetype= A
+physics = S
+ctrl = 0
+anim = 1100
+poweradd = -1000
+velset = 0,0
+sprpriority = 1
+
+[State 1100, PlaySnd]
+type = PlaySnd
+trigger1 = time = 0
+value = S0,8
+volume = 999
+
+[State 1100, Bottle]
+type = Helper
+trigger1 = animelem = 2
+helpertype = normal
+name = "Acid Bottle"
+ID = 1101
+stateno = 1101
+pos = 30,-47
+postype = p1
+ownpal = 1
+
+[State 1100, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+;-------------------------------------------------------------------------------
+; Acid Bottle - flight (helper)
+[Statedef 1101]
+type    = A
+movetype= A
+physics = N
+juggle  = 1
+velset  = 0,0
+ctrl    = 0
+anim    = 1101
+sprpriority = 3
+
+[State 1101, Throw]
+type = VelSet
+trigger1 = time = 0
+x = 5
+y = -4
+
+[State 1101, Gravity]
+type = VelAdd
+trigger1 = 1
+y = .28
+
+[State 1101, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1101, NoShadow]
+type = AssertSpecial
+trigger1 = 1
+flag = Noshadow
+
+[State 1101, HitDef]
+type = HitDef
+trigger1 = time = 0
+attr = A, SP
+animtype = Heavy
+damage = 45
+guardflag = MA
+pausetime = 0,12
+sparkno = -1
+guard.sparkno = -1
+sparkxy = 0,0
+hitsound = S1,1
+guardsound = S4,1
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 14
+ground.velocity = -3
+air.velocity = -3,-3
+fall = 0
+getpower = 0,0
+p1sprpriority = 3
+
+[State 1101, Burst]
+type = ChangeState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+trigger2 = movecontact
+trigger3 = time >= 120
+value = 1102
+
+;-------------------------------------------------------------------------------
+; Acid Bottle - burst / toxic cloud (helper)
+[Statedef 1102]
+type    = S
+movetype= A
+physics = N
+juggle  = 1
+velset  = 0,0
+ctrl    = 0
+anim    = 1102
+sprpriority = 3
+
+[State 1102, Ground]
+type = PosSet
+trigger1 = time = 0
+y = 0
+
+[State 1102, Stop]
+type = VelSet
+trigger1 = time = 0
+x = 0
+y = 0
+
+[State 1102, PlaySnd]
+type = PlaySnd
+trigger1 = time = 0
+value = S4,10
+volume = 80
+
+[State 1102, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 1102, NoShadow]
+type = AssertSpecial
+trigger1 = 1
+flag = Noshadow
+
+[State 1102, HitDef]
+type = HitDef
+trigger1 = time = 0 || time = 12 || time = 24
+attr = S, SP
+animtype = Light
+damage = 25
+guardflag = MA
+pausetime = 0,8
+sparkno = -1
+guard.sparkno = -1
+hitsound = S1,1
+guardsound = S4,1
+ground.type = High
+ground.slidetime = 8
+ground.hittime = 16
+ground.velocity = -1.5
+air.velocity = -1.5,-2
+fall = 0
+getpower = 0,0
+p1sprpriority = 3
+
+[State 1102, End]
+type = DestroySelf
+trigger1 = AnimTime = 0

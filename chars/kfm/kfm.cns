@@ -1,4 +1,4 @@
-﻿; KFM's constants and state file.
+; KFM's constants and state file.
 ; There are comments scattered through this file, so you may like to
 ; take a look if would like to learn more about the cns.
 
@@ -3244,3 +3244,92 @@ triggerall = Time = 1
 trigger1 = stateno = 52 ;Jump land
 trigger2 = stateno = 106 ;Run-back land
 value = 40, 0
+
+;---------------------------------------------------------------------------
+; Golpe do Onibus - o aluno chama o onibus
+[Statedef 3500]
+type = S
+movetype = I
+physics = S
+anim = 3500
+velset = 0,0
+ctrl = 0
+sprpriority = 4
+
+[State 3500, Voz]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0, 3
+
+[State 3500, Chamar]
+type = Helper
+trigger1 = Time = 17
+helpertype = normal
+name = "Onibus"
+ID = 3510
+stateno = 3510
+postype = p1
+pos = -floor(BackEdgeDist) - 120, 0
+facing = 1
+keyctrl = 0
+ownpal = 1
+
+[State 3500, Fim]
+type = ChangeState
+trigger1 = Time > 25 && NumHelper(3510) = 0
+trigger2 = Time >= 180
+value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Golpe do Onibus - o onibus atravessa a tela
+[Statedef 3510]
+type = S
+movetype = A
+physics = N
+anim = 3501
+velset = 9,0
+ctrl = 0
+sprpriority = 3
+
+[State 3510, Atravessar]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 3510, Sair da tela]
+type = ScreenBound
+trigger1 = 1
+value = 0
+movecamera = 0,0
+
+[State 3510, Atropelar]
+type = HitDef
+trigger1 = Time = 0
+attr = S, SA
+hitflag = MAF
+guardflag = MA
+animtype = Hard
+priority = 6, Hit
+damage = 150, 10
+getpower = 0, 0
+pausetime = 0, 12
+sparkno = 1
+sparkxy = 0, -40
+hitsound = 5, 4
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 15
+ground.hittime = 20
+ground.velocity = -8, -7
+air.velocity = -8, -7
+guard.velocity = -8
+fall = 1
+air.fall = 1
+p2facing = 1
+air.juggle = 0
+
+[State 3510, Sumir]
+type = DestroySelf
+trigger1 = Time > 0 && FrontEdgeDist < -130
+trigger2 = Time >= 150

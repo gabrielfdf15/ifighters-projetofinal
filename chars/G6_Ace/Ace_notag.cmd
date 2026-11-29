@@ -466,7 +466,24 @@ command = b+c
 Time = 2
 
 
+[Command]
+name = "acid"
+command = a+x
+time = 1
+
 [Statedef -1]
+
+[State -1, Acid Bottle]
+type = ChangeState
+value = 1100
+triggerall = command = "acid"
+triggerall = power >= 1000
+triggerall = numhelper(1101) = 0
+triggerall = statetype != A
+trigger1 = ctrl
+trigger2 = StateNo = [200,230]
+trigger2 = movecontact
+
 
 
 [State -1, Partner Assist Animation]

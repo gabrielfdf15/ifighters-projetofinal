@@ -1,4 +1,4 @@
-﻿; The CMD file.
+; The CMD file.
 ;
 ; Two parts: 1. Command definition and  2. State entry
 ; (state entry is after the commands def section)
@@ -271,6 +271,12 @@ name = "down_b"
 command = /$D,b
 time = 1
 
+;-| Golpe do Onibus |
+[Command]
+name = "onibus"
+command = x+a
+time = 1
+
 ;-| Single Button |---------------------------------------------------------
 [Command]
 name = "a"
@@ -371,6 +377,18 @@ time = 1
 
 ; Don't remove the following line. It's required by the CMD standard.
 [Statedef -1]
+
+;---------------------------------------------------------------------------
+;Golpe do Onibus (X + A)
+[State -1, Onibus]
+type = ChangeState
+value = 3500
+triggerall = command = "onibus"
+triggerall = statetype != A
+triggerall = NumHelper(3510) = 0
+trigger1 = ctrl
+trigger2 = (stateno = 200) || (stateno = 230) || (stateno = 400) || (stateno = 430)
+trigger2 = time < 4
 
 ;===========================================================================
 ;---------------------------------------------------------------------------
