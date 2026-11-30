@@ -5651,12 +5651,12 @@ volume = 999
 
 [State 1100, Bottle]
 type = Helper
-trigger1 = animelem = 2
+trigger1 = animelem = 5
 helpertype = normal
 name = "Acid Bottle"
 ID = 1101
 stateno = 1101
-pos = 30,-47
+pos = 40,-70
 postype = p1
 ownpal = 1
 
