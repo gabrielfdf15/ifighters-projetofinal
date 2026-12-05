@@ -516,6 +516,27 @@ function start.f_keyPalMap(ref, num)
 	return start.f_getCharData(ref).pal_keymap[num] or num
 end
 
+-- returns the character's default palette (first of pal.defaults not already used
+-- by the same character on the other side/team slot). Used when the palette
+-- selection by button/menu is disabled (paletteselect = 0).
+function start.f_defaultPal(ref)
+	local t_assignedPals = {}
+	start.f_setAssignedPal(ref, t_assignedPals)
+	local charData = start.f_getCharData(ref)
+	local defaults = charData and charData.pal_defaults or {}
+	for _, v in ipairs(defaults) do
+		if not t_assignedPals[v] then
+			return v
+		end
+	end
+	for _, v in ipairs(charData and charData.pal or {}) do
+		if not t_assignedPals[v] then
+			return v
+		end
+	end
+	return defaults[1] or 1
+end
+
 -- returns palette number
 function start.f_selectPal(ref, palno)
 	-- generate table with palette entries already used by this char ref
@@ -3698,7 +3719,8 @@ function start.f_selectMenu(side, cmd, player, member, selectState)
 					elseif motif.select_info.paletteselect == 3 then
 						finalPal = start.f_keyPalMap(charRef, pal)
 					else
-						finalPal = start.f_keyPalMap(charRef, pal)
+						-- paletteselect = 0: sempre a cor padrao do personagem (ignora o botao apertado)
+						finalPal = start.f_defaultPal(charRef)
 					end
 
 					-- resolve visual palette conflict
@@ -3742,6 +3764,10 @@ function start.f_selectMenu(side, cmd, player, member, selectState)
 					start.p[side].inPalMenu = false
 					break
 				end
+			end
+			if finalPal == nil and motif.select_info.paletteselect == 0 then
+				-- cor padrao sempre, independente do botao apertado
+				finalPal = start.f_defaultPal(start.c[player].selRef)
 			end
 			finalPal = finalPal or start.f_selectPal(start.c[player].selRef, start.p[side].t_selTemp[member].pal)
 			finalPal = resolvePalConflict(side, start.c[player].selRef, finalPal)

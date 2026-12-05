@@ -612,7 +612,7 @@ teammenu.itemname.simul = Simul
 teammenu.itemname.tag = Tag
 teammenu.itemname.turns = Turns
 
-paletteselect = 3
+paletteselect = 0
 ; Enables or disables palette selection menu in select screen. Accepted values:
 ; 0 - Palette menu disabled. Palette corresponds to key pressed when selecting character
 ; 1 - Palette menu enabled. Initial selected palette is 1
@@ -2086,50 +2086,60 @@ fadein.time = 0
 fadein.col = 0, 0, 0
 fadeout.time = 0
 fadeout.col = 0, 0, 0
-title.offset = 640,48
-title.font = 4,0,0
-title.scale = 1.0, 1.0
-title.text = PAUSE
-menu.pos = 414, 99
-menu.item.offset = 0, 0
-menu.item.font = 7,0,1, 191,191,191
-menu.item.scale = 1.0, 1.0
-menu.item.active.offset = 0, 0
-menu.item.active.font = 7,0,1
-menu.item.active.scale = 1.0, 1.0
-menu.item.selected.offset = 0, 0
-menu.item.selected.font = 7,0,1, 0,247,247
-menu.item.selected.scale = 1.0, 1.0
-menu.item.selected.active.offset = 0, 0
-menu.item.selected.active.font = 7,0,1, 0,247,247
-menu.item.selected.active.scale = 1.0, 1.0
-menu.item.value.offset = 450, 0
-menu.item.value.font = 7,0,-1, 191,191,191
-menu.item.value.scale = 1.0, 1.0
-menu.item.value.active.offset = 450, 0
-menu.item.value.active.font = 7,0,-1
-menu.item.value.active.scale = 1.0, 1.0
+title.offset = 640,62
+title.font = 10,1,0
+title.scale = 0.9, 0.9
+title.text = PAUSA
+menu.pos = 394, 133
+menu.item.offset = 0, 4
+menu.item.font = 10,0,1
+menu.item.scale = 0.5, 0.5
+menu.item.active.offset = 0, 4
+menu.item.active.font = 10,1,1
+menu.item.active.scale = 0.64, 0.64
+menu.item.selected.offset = 0, 4
+menu.item.selected.font = 10,2,1
+menu.item.selected.scale = 0.5, 0.5
+menu.item.selected.active.offset = 0, 4
+menu.item.selected.active.font = 10,2,1
+menu.item.selected.active.scale = 0.64, 0.64
+menu.item.value.offset = 490, 4
+menu.item.value.font = 10,0,-1
+menu.item.value.scale = 0.5, 0.5
+menu.item.value.active.offset = 490, 4
+menu.item.value.active.font = 10,1,-1
+menu.item.value.active.scale = 0.64, 0.64
 menu.item.spacing = 0, 42
 ;menu.window.margins.y = 0, 0
 menu.window.visibleitems = 13
-menu.boxcursor.visible = 1
+menu.boxcursor.visible = 0 ;sem barra de cursor (igual ao menu do titulo)
 menu.boxcursor.coords = -15, -30, 462, 11
-menu.boxcursor.col = 255, 255, 255
+menu.boxcursor.col = 130, 230, 60
 menu.boxcursor.pulse = 30, 20, 30
-menu.boxbg.visible = 1
-menu.boxbg.col = 0, 0, 0
-menu.boxbg.alpha = 0, 128
+menu.boxbg.visible = 0 ;sem card
+menu.boxbg.col = 20, 40, 110
+menu.boxbg.alpha = 70, 150
 ;menu.arrow.up.anim = 
 menu.arrow.up.spr = 400, 0
-menu.arrow.up.offset = 428, -51
+menu.arrow.up.offset = 235, -59
 menu.arrow.up.facing = 1
 menu.arrow.up.scale = 1.0, 1.0
 ;menu.arrow.down.anim = 
 menu.arrow.down.spr = 401, 0
-menu.arrow.down.offset = 428, 525
+menu.arrow.down.offset = 235, 559
 menu.arrow.down.facing = 1
 menu.arrow.down.scale = 1.0, 1.0
 menu.title.uppercase = 1
+menu.item.value.conflict.offset = 490, 4
+menu.item.value.conflict.font = 10,2,-1, 255,90,90
+menu.item.value.conflict.scale = 0.5, 0.5
+menu.item.info.offset = 490, 4
+menu.item.info.font = 10,2,-1
+menu.item.info.scale = 0.5, 0.5
+menu.item.info.active.offset = 490, 4
+menu.item.info.active.font = 10,2,-1
+menu.item.info.active.scale = 0.64, 0.64
+menu.window.margins.y = 21, 2
 hidebars = 1                                       ;Set to 0 to show lifebars during the pause menu
 ;overlay.window = 0, 0, 1280, 720
 overlay.col = 0, 0, 0
@@ -2141,15 +2151,15 @@ enter.snd = 100, 1
 exit.snd = 100, 2
 movelist.pos = 189, 60
 movelist.title.offset = 451, -12
-movelist.title.font = 4,0,0
-movelist.title.scale = 1.0, 1.0
+movelist.title.font = 10,1,0
+movelist.title.scale = 0.9, 0.9
 movelist.title.text = %s
 movelist.title.uppercase = 1
 movelist.text.offset = 0, 36
 movelist.text.font = 7,0,1
 movelist.text.scale = 1.0, 1.0
 movelist.text.spacing = 3, 3
-movelist.text.text = Command List not found.
+movelist.text.text = Lista de comandos não encontrada.
 movelist.glyphs.offset = 0, 6
 movelist.glyphs.scale = 1.0, 1.0
 movelist.glyphs.spacing = 6
@@ -2177,9 +2187,45 @@ movelist.arrow.down.scale = 1.0, 1.0
 ;Pause menu screen background
 [PauseBGdef]
 
+; Mesmo card e placa da tela de opcoes (sprites 105,0 e 105,1 do system.sff)
+[PauseBG Card]
+type = normal
+spriteno = 105,0
+layerno = 0
+start = -312, 64
+mask = 1
+
+[PauseBG Title Plate]
+type = normal
+spriteno = 105,1
+layerno = 0
+start = -206, -2
+mask = 1
+
 ;-------------------------------------------------------------------
 ;Training menu screen definition
 [Training Pause Menu]
+title.text = TREINO
+menu.valuename.dummycontrol_cooperative = Cooperativo
+menu.valuename.dummycontrol_ai = IA
+menu.valuename.dummycontrol_manual = Manual
+menu.valuename.dummymode_stand = Em pé
+menu.valuename.dummymode_crouch = Agachado
+menu.valuename.dummymode_jump = Pulo
+menu.valuename.dummymode_wjump = Pulo longo
+menu.valuename.guardmode_none = Nenhuma
+menu.valuename.guardmode_auto = Automática
+menu.valuename.guardmode_all = Sempre
+menu.valuename.guardmode_random = Aleatória
+menu.valuename.fallrecovery_none = Nenhuma
+menu.valuename.fallrecovery_ground = No chão
+menu.valuename.fallrecovery_air = No ar
+menu.valuename.fallrecovery_random = Aleatória
+menu.valuename.distance_any = Qualquer
+menu.valuename.distance_close = Perto
+menu.valuename.distance_medium = Médio
+menu.valuename.distance_far = Longe
+menu.valuename.buttonjam_none = Nenhum
 
 ; If not overridden, values used for [Menu Info] are shared with this group.
 ; Refer to system.base.def for an example how to modify pause screen menus.

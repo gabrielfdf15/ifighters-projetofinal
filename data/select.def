@@ -281,6 +281,7 @@ stages/MemoriaTimeInterval
 stages/VertigoPointTower.def
 stages/VRTraining.def
 stages/BoneTheCook.def
+stages/banho_de_sol.def
 
 ;-------------------------------------------------------------------------------
 [Options]

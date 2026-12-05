@@ -366,7 +366,7 @@ end
 -- Can be appended via external module but not necessary - can specify gamemode-specific [<gamemode> Pause Menu] sections in `system.def` instead.
 menu.t_menus = {
 	{id = 'menu', sec = motif.pause_menu.pause_menu, bg = motif.pausebgdef.pausebgdef, movelist = true},
-	{id = 'training', sec = motif.pause_menu.training_pause_menu, bg = motif.pausebgdef.trainingpausebgdef, movelist = true},
+	-- Menu de pausa do treino removido: o treino usa o mesmo menu do versus ('menu').
 }
 menu.t_menuIndex = {}
 
@@ -415,12 +415,98 @@ local function f_indexPauseMenus()
 	end
 end
 
+-- Traducao (PT-BR) dos itens do pause. So muda o texto exibido, nao o itemname.
+menu.t_ptbr = {
+	menuinput = 'Configurar teclas',
+	keyboard = 'Configurar teclado',
+	gamepad = 'Configurar controle',
+	inputdefault = 'Restaurar padrão',
+	commandlist = 'Lista de comandos',
+	characterchange = 'Trocar personagem',
+	exit = 'Sair',
+	reset = 'Reiniciar round',
+	reload = 'Revanche',
+	dummycontrol = 'Controle do boneco',
+	ailevel = 'Nível da IA',
+	dummymode = 'Modo do boneco',
+	guardmode = 'Defesa do boneco',
+	fallrecovery = 'Recuperação de queda',
+	distance = 'Distância',
+	buttonjam = 'Botão travado',
+}
+-- Plano B: traduz pelo texto original em ingles, caso o nome interno seja outro.
+menu.t_ptbrText = {
+	['Continue'] = 'Continuar',
+	['Button Config'] = 'Configurar teclas',
+	['Keyboard'] = 'Configurar teclado',
+	['Gamepad'] = 'Configurar controle',
+	['Joystick'] = 'Configurar controle',
+	['Default'] = 'Restaurar padrão',
+	['Command List'] = 'Lista de comandos',
+	['Character Change'] = 'Trocar personagem',
+	['Exit'] = 'Sair',
+	['Round Reset'] = 'Reiniciar round',
+	['Reset'] = 'Reiniciar round',
+	['Reload'] = 'Revanche',
+	['Rematch'] = 'Revanche',
+	['Dummy Control'] = 'Controle do boneco',
+	['AI Level'] = 'Nível da IA',
+	['Dummy Mode'] = 'Modo do boneco',
+	['Guard Mode'] = 'Defesa do boneco',
+	['Fall Recovery'] = 'Recuperação de queda',
+	['Distance'] = 'Distância',
+	['Button Jam'] = 'Botão travado',
+}
+menu.t_ptbrTitle = {
+	menuinput = 'TECLAS',
+	keyboard = 'TECLADO',
+	gamepad = 'CONTROLE',
+}
+
+-- Itens removidos do pause (recursivo). Seguro: so tira da lista exibida.
+menu.t_hidden = {commandlist = true}
+local function f_dropItems(tbl)
+	local kept = {}
+	for _, it in ipairs(tbl.items) do
+		if not menu.t_hidden[it.itemname] then
+			table.insert(kept, it)
+			local sub = tbl.submenu[it.itemname]
+			if sub ~= nil and sub.items ~= nil then
+				f_dropItems(sub)
+			end
+		end
+	end
+	for i = #tbl.items, 1, -1 do
+		tbl.items[i] = nil
+	end
+	for i, it in ipairs(kept) do
+		tbl.items[i] = it
+	end
+end
+
+local function f_localizeMenu(tbl, root)
+	for _, it in ipairs(tbl.items) do
+		local name = menu.t_ptbr[it.itemname] or menu.t_ptbrText[it.displayname] or options.t_ptbr[it.itemname]
+		if it.itemname == 'back' then
+			name = root and 'Continuar' or 'Voltar'
+		end
+		if name ~= nil then
+			it.displayname = name
+		end
+		local sub = tbl.submenu[it.itemname]
+		if sub ~= nil and sub.items ~= nil and #sub.items > 0 then
+			sub.title = menu.t_ptbrTitle[it.itemname] or (name ~= nil and name:upper()) or sub.title
+			f_localizeMenu(sub, false)
+		end
+	end
+end
+
 -- Dynamically generates all menus and submenus
 function menu.f_start()
 	if motif.pause_menu ~= nil then
 		for k, sec in pairs(motif.pause_menu) do
 			local id = f_pauseMenuIdFromKey(k)
-			if id ~= '' and id ~= 'pause_menu' then
+			if id ~= '' and id ~= 'pause_menu' and id ~= 'training' then
 				local bg = motif.pausebgdef.pausebgdef
 				local bgKey = f_pauseMenuBgKey(id)
 				if bgKey ~= '' and motif.pausebgdef ~= nil and motif.pausebgdef[bgKey] ~= nil then
@@ -507,6 +593,8 @@ function menu.f_start()
 			main.f_pruneMenu(menu[v.id], excluded)
 			main.f_prunePointers(menu.t_vardisplayPointers, excluded)
 		end
+		f_dropItems(menu[v.id])
+		f_localizeMenu(menu[v.id], true)
 		-- Menu windows
 		textImgSetWindow(v.sec.menu.item.selected.active.TextSpriteData, w[1], w[2], w[3], w[4])
 		textImgSetWindow(v.sec.menu.item.active.TextSpriteData, w[1], w[2], w[3], w[4])
