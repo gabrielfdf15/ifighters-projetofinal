@@ -487,6 +487,11 @@ p2.name.layerno = 2
 
 ;Stage select
 stage.pos = 640,620   ;nome da fase logo abaixo do painel
+stage.text = Fase %i: %s
+stage.active.text = Fase %i: %s
+stage.active2.text = Fase %i: %s
+stage.done.text = Fase %i: %s
+stage.random.text = Fase: Aleatória
 stage.font = 10,2,0
 stage.active.font = 10,2,0
 stage.active2.font = 10,1,0   ;pisca branco <-> verde

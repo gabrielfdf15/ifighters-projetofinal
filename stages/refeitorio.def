@@ -1,0 +1,48 @@
+[Info]
+name = "Refeitório"
+displayname = "Refeitório"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -192
+boundright = 192
+boundhigh = -216
+boundlow = 0
+verticalfollow = .8
+floortension = 90
+tension = 150
+
+[PlayerInfo]
+p1startx = -210
+p2startx = 210
+p1starty = 0
+p2starty = 0
+p1facing = 1
+p2facing = -1
+leftbound = -3000
+rightbound = 3000
+
+[Bound]
+screenleft = 45
+screenright = 45
+
+[StageInfo]
+localcoord = 960,540
+zoffset = 483
+autoturn = 1
+resetBG = 1
+
+[Shadow]
+intensity = 80
+yscale = .2
+
+[BGdef]
+spr = stages/refeitorio.sff
+
+[BG cenario]
+type = normal
+spriteno = 0,0
+start = 0,-216
+delta = 1,1
+mask = 0
