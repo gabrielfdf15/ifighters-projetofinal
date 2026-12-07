@@ -379,11 +379,12 @@ time = 1
 [Statedef -1]
 
 ;---------------------------------------------------------------------------
-;Golpe do Onibus (X + A)
+;Golpe do Onibus (X + A) - usa uma barra de POWER
 [State -1, Onibus]
 type = ChangeState
 value = 3500
 triggerall = command = "onibus"
+triggerall = power >= 1000
 triggerall = statetype != A
 triggerall = NumHelper(3510) = 0
 trigger1 = ctrl
@@ -393,32 +394,11 @@ trigger2 = time < 4
 ;===========================================================================
 ;---------------------------------------------------------------------------
 ;Smash Kung Fu Upper (uses one super bar)
-[State -1, Smash Kung Fu Upper]
-type = ChangeState
-value = 3050
-triggerall = command = "SmashKFUpper"
-triggerall = power >= 1000
-triggerall = statetype != A
-trigger1 = ctrl
-trigger2 = hitdefattr = SC, NA, SA, HA
-trigger2 = stateno != [3050,3100)
-trigger2 = movecontact
-trigger3 = stateno = 1310 || stateno = 1330 ;From blocking
+
 
 ;---------------------------------------------------------------------------
 ;Triple Kung Fu Palm (uses one super bar)
-[State -1, Triple Kung Fu Palm]
-type = ChangeState
-value = 3000
-triggerall = command = "TripleKFPalm"
-triggerall = power >= 1000
-trigger1 = statetype = S
-trigger1 = ctrl
-trigger2 = statetype != A
-trigger2 = hitdefattr = SC, NA, SA, HA
-trigger2 = stateno != [3000,3050)
-trigger2 = movecontact
-trigger3 = stateno = 1310 || stateno = 1330 ;From blocking
+
 
 
 ;===========================================================================
@@ -441,105 +421,29 @@ trigger2 = movecontact
 trigger3 = stateno = 1310 || stateno = 1330 ;From blocking
 var(1) = 1
 
-;---------------------------------------------------------------------------
-;Fast Kung Fu Knee (1/3 super bar)
-[State -1, Fast Kung Fu Knee]
-type = ChangeState
-value = 1070
-triggerall = command = "FF_ab"
-triggerall = power >= 330
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Light Kung Fu Knee
-[State -1, Light Kung Fu Knee]
-type = ChangeState
-value = 1050
-triggerall = command = "FF_a"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Strong Kung Fu Knee
-[State -1, Strong Kung Fu Knee]
-type = ChangeState
-value = 1060
-triggerall = command = "FF_b"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Fast Kung Fu Palm (1/3 super bar)
-[State -1, Fast Kung Fu Palm]
-type = ChangeState
-value = 1020
-triggerall = command = "QCF_xy"
-triggerall = power >= 330
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Light Kung Fu Palm
-[State -1, Light Kung Fu Palm]
-type = ChangeState
-value = 1000
-triggerall = command = "QCF_x"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Strong Kung Fu Palm
-[State -1, Strong Kung Fu Palm]
-type = ChangeState
-value = 1010
-triggerall = command = "QCF_y"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Fast Kung Fu Upper (1/3 super bar)
-[State -1, Fast Kung Fu Upper]
-type = ChangeState
-value = 1120
-triggerall = command = "upper_xy"
-triggerall = power >= 330
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Light Kung Fu Upper
-[State -1, Light Kung Fu Upper]
-type = ChangeState
-value = 1100
-triggerall = command = "upper_x"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Strong Kung Fu Upper
-[State -1, Strong Kung Fu Upper]
-type = ChangeState
-value = 1110
-triggerall = command = "upper_y"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Fast Kung Fu Blow (1/3 super bar)
-[State -1, Fast Kung Fu Blow]
-type = ChangeState
-value = 1220
-triggerall = command = "QCB_xy"
-triggerall = power >= 330
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Light Kung Fu Blow
-[State -1, Light Kung Fu Blow]
-type = ChangeState
-value = 1200
-triggerall = command = "QCB_x"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Strong Kung Fu Blow
-[State -1, Strong Kung Fu Blow]
-type = ChangeState
-value = 1210
-triggerall = command = "QCB_y"
-trigger1 = var(1) ;Use combo condition (above)
+
+
+
+
+
+
+
+
+
+
+
+
 
 ;---------------------------------------------------------------------------
 ;High Kung Fu Blocking (High)
@@ -578,30 +482,11 @@ trigger1 = statetype = A
 trigger2 = stateno = 1350
 trigger2 = time > 0
 
-;---------------------------------------------------------------------------
-;Far Kung Fu Zankou
-[State -1, Far Kung Fu Zankou]
-type = ChangeState
-value = 1420
-triggerall = command = "QCF_ab"
-triggerall = power >= 330
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Light Kung Fu Zankou
-[State -1, Light Kung Fu Zankou]
-type = ChangeState
-value = 1400
-triggerall = command = "QCF_a"
-trigger1 = var(1) ;Use combo condition (above)
 
-;---------------------------------------------------------------------------
-;Strong Kung Fu Zankou
-[State -1, Strong Kung Fu Zankou]
-type = ChangeState
-value = 1410
-triggerall = command = "QCF_b"
-trigger1 = var(1) ;Use combo condition (above)
+
+
+
 
 ;===========================================================================
 ;---------------------------------------------------------------------------
@@ -622,23 +507,7 @@ trigger1 = command = "BB"
 trigger1 = statetype = S
 trigger1 = ctrl
 
-;---------------------------------------------------------------------------
-;Kung Fu Throw
-[State -1, Kung Fu Throw]
-type = ChangeState
-value = 800
-triggerall = command = "y"
-triggerall = statetype = S
-triggerall = ctrl
-triggerall = stateno != 100
-trigger1 = command = "holdfwd"
-trigger1 = p2bodydist X < 3
-trigger1 = (p2statetype = S) || (p2statetype = C)
-trigger1 = p2movetype != H
-trigger2 = command = "holdback"
-trigger2 = p2bodydist X < 5
-trigger2 = (p2statetype = S) || (p2statetype = C)
-trigger2 = p2movetype != H
+
 
 
 
@@ -690,15 +559,6 @@ trigger1 = statetype = S
 trigger1 = ctrl
 trigger2 = (stateno = 200) && time > 5
 trigger3 = (stateno = 230) && time > 6
-
-;---------------------------------------------------------------------------
-;Taunt
-[State -1, Taunt]
-type = ChangeState
-value = 195
-triggerall = command = "start"
-trigger1 = statetype != A
-trigger1 = ctrl
 
 ;---------------------------------------------------------------------------
 ;Crouching Light Punch

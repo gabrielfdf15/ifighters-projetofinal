@@ -227,30 +227,6 @@ value = F5,3
 volume = -80
 
 ;---------------------------------------------------------------------------
-; Taunt
-; CNS difficulty: easy
-[Statedef 195]
-type = S
-ctrl = 0
-anim = 195
-velset = 0,0
-movetype = I
-physics = S
-sprpriority = 2
-
-[State 195, 1]
-type = CtrlSet
-trigger1 = Time = 40
-value = 1
-
-[State 195, 2]
-type = ChangeState
-trigger1 = AnimTime = 0
-value = 0
-ctrl = 1
-
-
-;---------------------------------------------------------------------------
 ; Stand Light Punch
 ; CNS difficulty: easy
 [Statedef 200]

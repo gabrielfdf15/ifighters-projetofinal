@@ -14,8 +14,8 @@
 ; - Var(14) = Specials Transformaciones
 
 [Data]
-life = 1000
-power = 3000
+life = 1100
+power = 1000
 attack = 100
 defence = 100
 fall.defence_up = 50

@@ -6,9 +6,9 @@
 ;Amount of life to start with
 life = 1000
 ;attack power (more is stronger)
-attack = 100
+attack = 115
 ;defensive power (more is stronger)
-defence = 100
+defence = 115
 ;Percentage to increase defense everytime player is knocked down
 fall.defence_up = 50
 ;Time which player lies down for, before getting up
@@ -269,7 +269,7 @@ sprpriority = 2                  ;Set p1's sprite layering priority to 2 (in fro
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA                     ;Attribute: Standing, Normal Attack
-damage = 23, 0                   ;Damage that move inflicts, guard damage
+damage = 25, 0                   ;Damage that move inflicts, guard damage
 animtype = Light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)
 guardflag = MA                   ;Flags on how move is to be guarded against
 hitflag = MAF                    ;Flags of conditions that move can hit
@@ -343,7 +343,7 @@ type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
 animtype  = Medium
-damage    = 57
+damage    = 60
 guardflag = MA
 pausetime = 12,12
 sparkno = 1
@@ -401,7 +401,7 @@ type = HitDef
 trigger1 = Time = 0
 attr = S, NA
 animtype  = Medium
-damage    = 26
+damage    = 30
 guardflag = MA
 pausetime = 12,12
 sparkno = 0
@@ -444,7 +444,7 @@ type = HitDef
 trigger1 = Time = 0
 attr = S, NA
 animtype  = Medium
-damage    = 63
+damage    = 70
 guardflag = MA
 pausetime = 12,12
 sparkno = 1
@@ -469,85 +469,6 @@ value = 0
 ctrl = 1
 
 ;---------------------------------------------------------------------------
-;Jump Light Punch
-; CNS difficulty: easy
-[Statedef 600]
-type    = A
-movetype= A
-physics = A
-juggle  = 2
-poweradd= 5
-ctrl = 0
-anim = 600
-sprpriority = 2
-
-[State 600, 1]
-type = PlaySnd
-trigger1 = Time = 1
-value = 0, 0
-
-[State 600, 2]
-type = HitDef
-trigger1 = Time = 0
-attr = A, NA
-damage    = 20
-guardflag = HA
-priority = 3
-pausetime = 7,8
-sparkno = 0
-sparkxy = -10,-58
-hitsound   = 5,0
-guardsound = 6,0
-ground.type = High
-ground.slidetime = 5
-ground.hittime  = 8
-ground.velocity = -4
-air.velocity = -1.3,-3
-air.hittime = 14
-
-[State 600, 3]
-type = CtrlSet
-trigger1 = Time = 17
-value = 1
-
-;---------------------------------------------------------------------------
-;Jump Strong Punch
-; CNS difficulty: easy
-[Statedef 610]
-type    = A
-movetype= A
-physics = A
-juggle  = 4
-poweradd= 30
-ctrl = 0
-anim = 610
-sprpriority = 2
-
-[State 610, 2]
-type = PlaySnd
-trigger1 = Time = 2
-value = 0, 1
-
-[State 610, 3]
-type = HitDef
-trigger1 = Time = 0
-attr = A, NA
-damage = 72
-guardflag = HA
-priority = 4
-pausetime = 12,12
-sparkno = 1
-sparkxy = -10,-55
-hitsound   = 5,3
-guardsound = 6,0
-animtype = Med
-ground.type = High
-ground.slidetime = 12
-ground.hittime  = 14
-ground.velocity = -6
-air.velocity = -3,-4
-
-;---------------------------------------------------------------------------
 ;Jump Light Kick
 ; CNS difficulty: easy
 [Statedef 630]
@@ -569,7 +490,7 @@ value = 0, 0
 type = HitDef
 trigger1 = Time = 0
 attr = A, NA
-damage = 26
+damage = 35
 guardflag = HA
 priority = 3
 pausetime = 8,8
@@ -606,7 +527,7 @@ value = 0, 1
 type = HitDef
 trigger1 = Time = 0
 attr = A, NA
-damage    = 70
+damage    = 35
 guardflag = HA
 priority = 4
 pausetime = 12,12
@@ -3234,6 +3155,18 @@ ctrl = 1
 ; States that are executed when in self's state file (use statedef -3)
 ;---------------------------------------------------------------------------
 
+;---------------------------------------------------------------------------
+[Statedef -2]
+[State -2, Auto Power Regen]
+type = PowerAdd
+triggerall = RoundState = 2
+triggerall = Alive
+triggerall = Power < PowerMax
+trigger1 = (GameTime % 5) = 0
+value = 2
+;---------------------------------------------------------------------------
+
+
 [Statedef -3]
 
 ;This controller plays a sound everytime KFM lands from a jump, or
@@ -3254,6 +3187,7 @@ physics = S
 anim = 3500
 velset = 0,0
 ctrl = 0
+poweradd = -1000
 sprpriority = 4
 
 [State 3500, Voz]
@@ -3311,7 +3245,7 @@ hitflag = MAF
 guardflag = MA
 animtype = Hard
 priority = 6, Hit
-damage = 150, 10
+damage = 250, 10
 getpower = 0, 0
 pausetime = 0, 12
 sparkno = 1

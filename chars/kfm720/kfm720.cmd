@@ -607,21 +607,21 @@ trigger1 = var(1) ;Use combo condition (above)
 ;===========================================================================
 ;---------------------------------------------------------------------------
 ;Run Fwd
-[State -1, Run Fwd]
-type = ChangeState
-value = 100
-trigger1 = command = "FF"
-trigger1 = statetype = S
-trigger1 = ctrl
+;[State -1, Run Fwd]
+;type = ChangeState
+;value = 100
+;trigger1 = command = "FF"
+;trigger1 = statetype = S
+;trigger1 = ctrl
 
 ;---------------------------------------------------------------------------
 ;Run Back
-[State -1, Run Back]
-type = ChangeState
-value = 105
-trigger1 = command = "BB"
-trigger1 = statetype = S
-trigger1 = ctrl
+;[State -1, Run Back]
+;type = ChangeState
+;value = 105
+;trigger1 = command = "BB"
+;trigger1 = statetype = S
+;trigger1 = ctrl
 
 ;---------------------------------------------------------------------------
 ;Kung Fu Throw
