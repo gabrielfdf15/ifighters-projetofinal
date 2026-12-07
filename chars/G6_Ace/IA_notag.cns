@@ -225,6 +225,7 @@ value = 1251129
 
 [State 0, Run]
 type = ChangeState
+triggerall = 0 ;DASH DESATIVADO
 triggerall = stateno != 60
 triggerall = stateno != 65
 triggerall = stateno != 105
@@ -236,6 +237,7 @@ value = ifelse(pos y >= 0,60,65)
 
 [State 0, Run Atras]
 type = ChangeState
+triggerall = 0 ;DASH DESATIVADO
 triggerall = stateno != 60
 triggerall = stateno != 65
 triggerall = stateno != 105
@@ -288,6 +290,7 @@ value = 400
 
 [State 0, C Counter]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = enemy,stateno != [3200,3300]
 triggerall = StateNo != [3200,3300]
 triggerall = numhelper(412) = 0
@@ -304,6 +307,7 @@ value = 410
 
 [State 0, Down C]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
@@ -314,6 +318,7 @@ value = 450
 
 [State 0, Down C]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
@@ -324,6 +329,7 @@ value = 452
 
 [State 0, Down C Air]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = pos y < -70
 triggerall = statetype = A
 triggerall = ailevel > 0 && roundstate = 2
@@ -336,6 +342,7 @@ value = 480
 
 [State 0, C]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
@@ -375,6 +382,7 @@ value = 620
 
 [State -1, Power Charge]
 type = changestate
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = power < 3000
 triggerall = RoundState = 2 && ailevel > 0
 triggerall = StateType != A
@@ -387,6 +395,7 @@ value = 540
 
 [State 0, Throw]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 Triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
 triggerall = ctrl
@@ -396,6 +405,7 @@ value = 3380
 
 [State 0, Super 1]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = power >= 1000
 Triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
@@ -407,6 +417,7 @@ value = 3000
 
 [State 0, Super 2]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = power >= 2000
 Triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2
@@ -417,6 +428,7 @@ value = 3100
 
 [State 0, Super 3]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = power >= 3000
 Triggerall = statetype != A
 triggerall = ailevel > 0 && roundstate = 2

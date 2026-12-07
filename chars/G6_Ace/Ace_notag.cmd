@@ -674,6 +674,7 @@ ignorehitpause = 0
 
 [State -1, Correr Adelante]
 type = ChangeState
+triggerall = 0 ;DASH DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 triggerall = stateno != 60
 triggerall = stateno != 65
@@ -685,6 +686,7 @@ trigger1 = ctrl
 
 [State -1, Correr Atras]
 type = ChangeState
+triggerall = 0 ;DASH DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 triggerall = stateno != 60
 triggerall = stateno != 65
@@ -696,6 +698,7 @@ trigger1 = ctrl
 
 [State -1, Super Jump]
 type = ChangeState
+triggerall = 0 ;SUPER JUMP DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 80
 trigger1 = command = "Super Jump"
@@ -707,6 +710,7 @@ trigger1 = ctrl
 
 [State -1, Hiken]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 triggerall = power >= 1000
 triggerall = numhelper(3080) = 0
@@ -719,6 +723,7 @@ trigger2 = numhelper(700) > 0
 
 [State -1, Enkai Hibashira]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 Triggerall = power >= 2000
 triggerall = numhelper(3150) = 0
@@ -731,6 +736,7 @@ trigger2 = numhelper(700) > 0
 
 [State -1, Dai Enkai Entei]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 Triggerall = power >= 3000
 triggerall = numhelper(3220) = 0
@@ -746,6 +752,7 @@ trigger2 = numhelper(700) > 0
 
 [State -1, Down  A]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 250
 triggerall = command = "holddown"
@@ -756,6 +763,7 @@ trigger1 = ctrl
 
 [State -1, Down  B]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 350
 triggerall = command = "holddown"
@@ -765,6 +773,7 @@ trigger1 = ctrl
 
 [State -1, Down  C]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 452
 triggerall = numhelper(1950) = 1
@@ -775,6 +784,7 @@ trigger1 = ctrl
 
 [State -1, Down  C]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 450
 triggerall = numhelper(1950) = 0
@@ -786,6 +796,7 @@ trigger1 = ctrl
 
 [State -1, Down  C Air]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 480
 triggerall = numhelper(401) = 0
@@ -798,6 +809,7 @@ trigger1 = ctrl
 
 [State -1, Throw]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 3380
 Triggerall = statetype != A
@@ -824,6 +836,7 @@ trigger1 = ctrl
 
 [State -1, Side Special]
 type = ChangeState
+triggerall = 0 ;ATAQUE EXTRA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 value = 490
 triggerall = numhelper(499) = 0
@@ -847,6 +860,7 @@ trigger1 = ctrl
 
 [State -1, Special Counter]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = enemy,stateno != [3200,3300]
 triggerall = StateNo != [3200,3300]
 triggerall = numhelper(412) = 0
@@ -886,6 +900,7 @@ trigger1 = ctrl
 
 [State -1, Power Charge]
 type = ChangeState
+triggerall = 0 ;ESPECIAL/AGARRAO/CONTRA/CARGA DESATIVADO
 triggerall = !NumPartner || NumPartner && (sysvar(4) != [8,9]) && (sysvar(4) != 12) && (StateNo != [1251109,1251114])
 Triggerall = power < 3000
 value = 540

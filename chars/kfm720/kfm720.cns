@@ -2726,14 +2726,14 @@ value = 0
 ctrl = 1
 
 ;---------------------------------------------------------------------------
-; Kung Fu Tornado (hyper) - x+a, uses 1 power bar
-; Three states:
-;   3100 = wind-up + punch (spends the bar)
-;   3110 = tornado chasing the opponent, repeated hits for 4 seconds
-;   3120 = finishing hit + recovery
-; MUGEN runs at 60 ticks per second, so 4 seconds = 240 ticks.
-; Tuning (search for the "TUNE" tags): damage per hit, hit interval,
-; tornado speed, duration.
+; Kung Fu Tornado (hyper) - x+a, consome 1 barra de energia
+; Três estados:
+;   3100 = preparação + soco (consome a barra)
+;   3110 = tornado que persegue o oponente, causando golpes repetidos por 4 segundos
+;   3120 = golpe final + recuperação
+; O MUGEN roda a 60 ticks por segundo; portanto, 4 segundos equivalem a 240 ticks.
+; Ajustes (procure pelas tags "TUNE"): dano por golpe, intervalo entre golpes,
+; velocidade do tornado, duração.
 ;---------------------------------------------------------------------------
 [Statedef 3100]
 type    = S
@@ -2830,7 +2830,7 @@ type = HitDef
 trigger1 = Time % 6 = 0
 attr = S, HA
 animtype  = Light
-damage    = 7, 1
+damage    = 11, 1
 getpower  = 0
 priority  = 5
 guardflag = MA
@@ -2857,7 +2857,7 @@ forcenofall = 1
 ;TUNE: 240 ticks = 4 seconds. Also ends early if the opponent is KO'd.
 [State 3110, End]
 type = ChangeState
-trigger1 = Time >= 240
+trigger1 = Time >= 150
 trigger2 = P2Life <= 0
 value = 3120
 
@@ -2944,3 +2944,4 @@ triggerall = Time = 1
 trigger1 = stateno = 52 ;Jump land
 trigger2 = stateno = 106 ;Run-back land
 value = 40, 0
+
