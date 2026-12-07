@@ -1,0 +1,48 @@
+[Info]
+name = "Banho de Sol"
+displayname = "Banho de Sol"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -160
+boundright = 160
+boundhigh = -150
+boundlow = 0
+verticalfollow = .8
+floortension = 30
+tension = 50
+
+[PlayerInfo]
+p1startx = -70
+p2startx = 70
+p1starty = 0
+p2starty = 0
+p1facing = 1
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+localcoord = 320,180
+zoffset = 140
+autoturn = 1
+resetBG = 1
+
+[Shadow]
+intensity = 80
+yscale = .2
+
+[BGdef]
+spr = stages/banho_de_sol.sff
+
+[BG cenario]
+type = normal
+spriteno = 0,0
+start = 0,-150
+delta = 1,1
+mask = 0

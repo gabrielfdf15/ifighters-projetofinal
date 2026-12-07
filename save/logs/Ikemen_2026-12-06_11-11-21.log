@@ -1,0 +1,61 @@
+Version: v1.0.0
+Build Time: 2026.09.12
+Platform: windows (amd64)
+OpenGL 3.3
+RAM in Use: 83 MB / OS Reserved: 117 MB
+Active Goroutines: 2
+Timestamp: 2026-12-06 11:11:21
+
+Engine error
+
+Error: failed to preload chars/kfm/kfm.def: chars/kfm/kfm.def:
+chars/kfm/kfm.sff
+EOF
+goroutine 1 [running, locked to thread]:
+github.com/yuin/gopher-lua.(*LState).PCall.func1()
+	github.com/yuin/gopher-lua@v1.1.0/state.go:1988 +0x212
+panic({0x7ff6f1d63220, 0xc005831880})
+	runtime/panic.go:884 +0x213
+main.(*Select).AddChar(0x7ff6f1cd8ac0, {0xc0057bb210, 0x3})
+	github.com/ikemen-engine/Ikemen-GO/src/system.go:5503 +0x21da
+main.systemScriptInit.func1(0xc000129080)
+	github.com/ikemen-engine/Ikemen-GO/src/script.go:977 +0x39
+github.com/yuin/gopher-lua.callGFunction(0xc000129080, 0x0)
+	github.com/yuin/gopher-lua@v1.1.0/vm.go:202 +0x37
+github.com/yuin/gopher-lua.init.3.func26(0xc000129080, 0x90200400?, 0xc0000ec000?)
+	github.com/yuin/gopher-lua@v1.1.0/vm.go:821 +0x379
+github.com/yuin/gopher-lua.mainLoop(0xc000129080, 0xc000953680?)
+	github.com/yuin/gopher-lua@v1.1.0/vm.go:31 +0xfa
+github.com/yuin/gopher-lua.(*LState).callR(0xc000129080, 0x0, 0xffffffffffffffff, 0xc0000781a0?)
+	github.com/yuin/gopher-lua@v1.1.0/state.go:1211 +0x1b4
+github.com/yuin/gopher-lua.(*LState).Call(...)
+	github.com/yuin/gopher-lua@v1.1.0/state.go:1967
+github.com/yuin/gopher-lua.(*LState).PCall(0xc000129080, 0x0, 0xc000953680?, 0x0)
+	github.com/yuin/gopher-lua@v1.1.0/state.go:2030 +0x145
+github.com/yuin/gopher-lua.(*LState).DoFile(0xc000129080, {0xc00027dd21?, 0x0?})
+	github.com/yuin/gopher-lua@v1.1.0/auxlib.go:396 +0x6b
+main.realMain()
+	github.com/ikemen-engine/Ikemen-GO/src/main.go:201 +0x4ec
+main.main()
+	github.com/ikemen-engine/Ikemen-GO/src/main.go:59 +0x17
+
+stack traceback:
+	[G]: in function 'addChar'
+	external/script/main.lua:1354: in function 'f_addChar'
+	external/script/main.lua:1602: in main chunk
+	[G]: ?
+
+Go stack traceback:
+goroutine 1 [running, locked to thread]:
+runtime/debug.Stack()
+	runtime/debug/stack.go:24 +0x65
+main.handlePanic({0x7ff6f1d64960?, 0xc00595d280})
+	github.com/ikemen-engine/Ikemen-GO/src/main.go:372 +0x408
+main.realMain.func1()
+	github.com/ikemen-engine/Ikemen-GO/src/main.go:66 +0x2a
+panic({0x7ff6f1d64960, 0xc00595d280})
+	runtime/panic.go:884 +0x213
+main.realMain()
+	github.com/ikemen-engine/Ikemen-GO/src/main.go:206 +0x573
+main.main()
+	github.com/ikemen-engine/Ikemen-GO/src/main.go:59 +0x17
