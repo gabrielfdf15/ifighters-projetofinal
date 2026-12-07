@@ -2908,6 +2908,18 @@ type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+;---------------------------------------------------------------------------
+[Statedef 40]
+type = S
+physics = S
+ctrl = 1
+
+[State 40, sem pulo]
+type = ChangeState
+trigger1 = 1
+value = 0
+ctrl = 1
+
 
 
 ;---------------------------------------------------------------------------
