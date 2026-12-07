@@ -194,8 +194,11 @@
 
 kfm
 G6_Ace
+<<<<<<< Updated upstream
+=======
+kfm720
+>>>>>>> Stashed changes
 kfm_zss, stages/kfm.def
-kfm720, stages/kfm.def, order=0
 kfm_zaxis, stages/kfm.def, order=0
 randomselect
 
