@@ -57,13 +57,13 @@ module =                    ;External Lua code
 
 ;----------------------------
 [Music]
-title.bgm = sound/gta.mp3
+title.bgm = sound/p.mp3
 title.bgm.volume = 100
 title.bgm.loop = 1
 title.bgm.loopstart =
 title.bgm.loopend =
   ;Music to play at char select screen.
-select.bgm = sound/gta.mp3
+select.bgm = sound/p.mp3
 select.bgm.volume = 100
 select.bgm.loop = 1
 select.bgm.loopstart = 
