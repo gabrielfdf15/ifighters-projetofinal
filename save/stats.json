@@ -1,15 +1,15 @@
 {
-  "playtime": 1861.05,
+  "playtime": 1891.13,
   "modes": {
     "training": {
       "playtime": 0,
       "clear": 0
     },
     "versus": {
-      "playtime": 1861.05,
-      "clear": 4,
+      "playtime": 1891.13,
+      "clear": 5,
       "clearcount": {
-        "kfm": 2,
+        "kfm": 3,
         "kfm720": 1
       }
     }

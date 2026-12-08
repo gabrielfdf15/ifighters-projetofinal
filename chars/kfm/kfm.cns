@@ -148,7 +148,7 @@ type = S
 [State 180, 1]
 type = ChangeState
 trigger1 = Time = 0
-value = 181
+value = 182
 
 ;---------------------------------------------------------------------------
 ; Win pose 1 - Bow
@@ -160,6 +160,20 @@ anim = 181
 velset = 0,0
 
 [State 181, 1]
+type = NotHitBy
+trigger1 = 1
+value = SCA
+time = 1
+
+;---------------------------------------------------------------------------
+; Win pose 2 - Crown (custom sprite 182,0)
+[Statedef 182]
+type = S
+ctrl = 0
+anim = 182
+velset = 0,0
+
+[State 182, 1]
 type = NotHitBy
 trigger1 = 1
 value = SCA
